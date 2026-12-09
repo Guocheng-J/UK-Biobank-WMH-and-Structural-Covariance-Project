@@ -35,6 +35,7 @@ We explored the feasibility of using hazard ratios (HRs) to quantify between-gro
 
 # Project 2: Longitudinal bivariate latent change score analysis
 **UKB_BLCS_Analysis_R1.R**
+
 This module applies bivariate latent change score (BLCS) models to investigate longitudinal associations between WMH accumulation and regional grey matter volume changes. The BLCS framework simultaneously estimates bidirectional longitudinal associations between two imaging measurements acquired at two time points.
 The model evaluates:
 1. WMH-to-grey matter coupling: Whether baseline WMH burden is associated with subsequent regional grey matter volume change.
