@@ -1,38 +1,50 @@
 # UK-Biobank-WMH-and-Structural-Covariance-Project
-This repository contains R code used in Guocheng Jiang's first-author manuscript entitled **"Common vascular white matter lesions contribute to specific grey matter network disruptions"** If you are interested in applying or adapting any of the following scripts for your research, please cite the published manuscript once it becomes available.
+This repository contains R code used in Guocheng Jiang's first-author manuscript entitled **"Common vascular white matter lesions associate with heterogeneous grey matter network alterations"**.
+The study investigates alterations in grey matter structural organisation associated with varying degrees of white matter hyperintensity (WMH) burden relative to age-expected levels. The analytical framework integrates structural covariance network (SCN) analysis with bivariate latent change score (BLCS) modelling to characterise global, regional and longitudinal associations between WMH burden and grey matter morphology. The scripts are shared to facilitate methodological transparency, reproducibility and the application of the analytical framework to other neuroimaging datasets. Researchers who use or adapt the scripts are encouraged to cite the associated manuscript once it becomes available.
 
-# Project 1: Structural Covariance Network (SCN) simulator
-**Related script: 1_SCN_Simulator.R**
+# Project 1: Structural Covariance Network (SCN) analysis
+**UKB_SCN_Analysis_R1.R**
 
-In the first simulation, 3 × 3 SCN was built and step-functions were plotted for visualization. This simulation provides conceptual illustration of the progressive thresholding workflow using two simplified SCNs. Example outputs:
-1. Correlation matrix plots for two 3 × 3 SCNs.
-2. A step function plot showing the percentage of surviving connections across threshold values.
+## Structural covariance network construction
+This section includes:
+1. Residualisation of regional grey matter volumes for predefined covariates.
+2. Construction of subgroup-specific SCN adjacency matrices.
+3. Calculation of between-group differences in structural covariance coefficients (Δr).
+4. Visualisation of subgroup-specific adjacency matrices and between-group difference matrices.
 
-In the second simulation, we assessed of minimum effect size required for SCN connectivity comparisons using log rank tests and Cox-proportional hazards model. Simulations show the range of standardized effect size (Cohen’s d) required to achieve X% statistical power for detecting global differences in the network connectivity at different size of SCNs. Example output:
-1. A small/medium/large effect size (Cohen's d) is required to achieve X% statistical power to detect a significant group difference in SCN connectivity given a network size of N nodes.
+## Global structural covariance network comparisons
+The analytical workflow includes:
+1. Application of a series of correlation thresholds to each SCN.
+2. Calculation of the proportion of retained network connections at each threshold.
+3. Construction of edge-retention curves.
+4. Calculation of the area under each edge-retention curve.
+5. Estimation of between-group differences in AUC (ΔAUC).
+6. Participant-level permutation testing to evaluate statistical evidence for between-group differences in global SCN connectivity.
 
-In the third simulation, we examined the effect of data stratification on the estimation of age-related differences in SCN connectivity. Example output:
-1. At N folds, Cohen’s d estimates remained relatively consistent in direction across folds.
-2. At 2N folds, simulation results showed substantially increased dispersion of effect size estimate. 
+## Identification of regional backbone network alterations
+The analytical workflow includes:
+1. Calculation of between-group differences in Pearson correlation coefficients.
+2. Separate ranking of positive and negative Δr edges according to their absolute magnitude.
+3. Identification of the top 10% of edges within each direction as candidate backbone edges.
+4. Edge-specific, two-sided permutation testing of candidate edges.
+5. Benjamini–Hochberg false discovery rate (BH-FDR) correction for multiple comparisons.
+6. Construction of binary and weighted adjacency matrices representing statistically significant backbone edges.
 
-# Project 2:  Structural covariance network analysis: Comparisons of global and local backbone network connectivity.
-**Related script: 2_SCN_Connectivity_Analysis.R**
+## (Future works) - Representing network connectivity difference via Hazard Ratio.
+We experimented possibility of representing SCN network connectedness comparisons using hazard ratio (HR). Later we determine that calculate HR may treat each edge retention event as independent event. The pieces of code related to this, plus a SCN simulator, is available in the "" path for future works in biostatistics research.
 
-The script compares grey matter SCN organization between two groups groups, including:
-1. Construction of SCN adjacency matrices from regional brain volume data.
-2. Global SCN connectivity comparison from the step functions using Cox proportional hazards models.
-3. Identification of stable backbone network connections.
-4. Visualization of preserved and WMH-vulnerable backbone edges using network and circular chord diagrams.
+# Project 2: Longitudinal bivariate latent change score analysis
+**UKB_BLCS_Analysis_R1.R**
+This module applies bivariate latent change score (BLCS) models to investigate longitudinal associations between WMH accumulation and regional grey matter volume changes. The BLCS framework simultaneously estimates bidirectional longitudinal associations between two imaging measurements acquired at two time points.
+The model evaluates:
+1. WMH-to-grey matter coupling: Whether baseline WMH burden is associated with subsequent regional grey matter volume change.
+2. Grey matter-to-WMH coupling: Whether baseline regional grey matter volume is associated with subsequent WMH volume change.
+3. Self-feedback associations: Whether baseline WMH or regional grey matter volume is associated with its own subsequent change.
+4. Baseline covariance: Covariance between baseline WMH and regional grey matter volumes after covariate adjustment.
+5. Change-score residual covariance: Covariance between latent WMH and regional grey matter volume changes after accounting for the modelled predictors.
+6. The models account for baseline age, sex and eTIV, with additional adjustment for the inter-scan interval in the latent change-score regressions.
 
-# Project 3:  Longitudinal associations between brain white matter lesions and grey matter volumetic changes.
-**Related script: 3_Longitudinal_BLCS_Analysis**
-
-The script uses bivariate latent change score models (BLCS) to examine longitudinal relationships between white matter hyperintensity (WMH) accumulation and regional grey matter volume change.
-The example in this script analyze and tests for the following associations:
-1. Whether baseline WMH volume predicts faster regional grey matter volume change,
-2. Whether baseline regional grey matter volume predicts faster WMH volume change,
-3. Whether baseline WMH volume and regional grey matter volume show significant covariance across the cohort,
-4. Whether WMH volume change and regional grey matter volume change show significant covariance across the cohort.
+BLCS models are implemented using the lavaan package in R, with robust maximum likelihood estimation.
 
 # Dependency requirements:
 The scripts were built based on R (Version 4.5.0). Required R code libraries were summarized within each R script.
