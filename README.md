@@ -31,7 +31,7 @@ The analytical workflow includes:
 6. Construction of binary and weighted adjacency matrices representing statistically significant backbone edges.
 
 ## (Future works) - Representing network connectivity difference via Hazard Ratio.
-We experimented possibility of representing SCN network connectedness comparisons using hazard ratio (HR). Later we determine that calculate HR may treat each edge retention event as independent event. The pieces of code related to this, plus a SCN simulator, is available in the "" path for future works in biostatistics research.
+We experimented possibility of representing SCN network connectedness comparisons using hazard ratio (HR). Later we determine that calculate HR may treat each edge retention event as independent event. The pieces of code related to this, plus a SCN simulator, is available in the "01_structural_covariance_analysis/" path for future works in biostatistics research.
 
 # Project 2: Longitudinal bivariate latent change score analysis
 **UKB_BLCS_Analysis_R1.R**
