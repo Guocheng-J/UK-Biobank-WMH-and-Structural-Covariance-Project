@@ -1463,10 +1463,6 @@ for (b in seq_len(n_perm_edge)) {
   }
 }
 
-# If there is a marginal case, you may apply a floating-point tolerance method:
-#  extreme_counts <- extreme_counts +
-#    as.integer(abs(perm_delta) >= abs(observed_delta) - 1e-12)
-
 candidate_edges$P_raw <- (extreme_counts + 1) / (n_perm_edge + 1)
 
 
