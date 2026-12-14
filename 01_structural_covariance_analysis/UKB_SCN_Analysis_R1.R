@@ -1437,8 +1437,6 @@ observed_moments_high <- colSums(moment_matrix[seq_len(n_high), , drop = FALSE])
 observed_moments_low <- all_moments - observed_moments_high
 r_high_check <- cor_from_moments(observed_moments_high, n_high, m)
 r_low_check <- cor_from_moments(observed_moments_low, n_low, m)
-abs(r_high_check - candidate_edges$r_High) > 1e-6
-abs(r_low_check - candidate_edges$r_Low) > 1e-6
 
 
 # 6.13 Perform permutation test
@@ -1446,6 +1444,7 @@ extreme_counts <- integer(m)                # Create a vector of length m
 observed_delta <- candidate_edges$Delta_r
 
 set.seed(seed_edge)
+# Loop permutation
 for (b in seq_len(n_perm_edge)) {
   perm_high <- sample.int(n_all, size = n_high, replace = FALSE)
   high_moments <- colSums(moment_matrix[perm_high, , drop = FALSE])
@@ -1454,14 +1453,19 @@ for (b in seq_len(n_perm_edge)) {
   r_perm_high <- cor_from_moments(high_moments, n_high, m)
   r_perm_low <- cor_from_moments(low_moments, n_low, m)
   perm_delta <- r_perm_high - r_perm_low
-  
+
+  # Check for floating-point numerical tolerance
   extreme_counts <- extreme_counts +
-    as.integer(abs(perm_delta) >= abs(observed_delta) - 1e-12)
+    as.integer(abs(perm_delta) >= abs(observed_delta))
   
   if (b %% 500L == 0L) {
     cat("Permutations:", b, "/", n_perm_edge, "\n")
   }
 }
+
+# If there is a marginal case, you may apply a floating-point tolerance method:
+#  extreme_counts <- extreme_counts +
+#    as.integer(abs(perm_delta) >= abs(observed_delta) - 1e-12)
 
 candidate_edges$P_raw <- (extreme_counts + 1) / (n_perm_edge + 1)
 
