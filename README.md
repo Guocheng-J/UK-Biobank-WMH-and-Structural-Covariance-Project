@@ -31,7 +31,7 @@ The analytical workflow includes:
 6. Construction of binary and weighted adjacency matrices representing statistically significant backbone edges.
 
 ## (Future works) - Representing network connectivity differences using hazard ratios.
-We explored the feasibility of using hazard ratios (HRs) to quantify between-group differences in global structural covariance network (SCN) connectivity. However, a methodological concern emerged regarding the potential violation of the independence assumption, as edge-retention events within an SCN are not necessarily independent. The experimental scripts, together with an SCN simulator, are available in the 01_structural_covariance_analysis/Experimental-Represent-Network-Use-HR directory to facilitate future methodological investigations and developments in biostatistics and network science.
+We explored the feasibility of using hazard ratios (HRs) to quantify between-group differences in global structural covariance network (SCN) connectivity. However, a methodological concern emerged regarding the potential violation of the independence assumption, as edge-retention events within an SCN are not necessarily independent. However, we feel HR maybe useful in some other network constructions where events of individual edge disconnections maybe more independent on each other when compare to SCN. The experimental scripts, together with an SCN simulator, are available in the 01_structural_covariance_analysis/Experimental-Represent-Network-Use-HR directory to facilitate future methodological investigations and developments in biostatistics and network science.
 
 # Project 2: Longitudinal bivariate latent change score analysis
 **UKB_BLCS_Analysis_R1.R**
